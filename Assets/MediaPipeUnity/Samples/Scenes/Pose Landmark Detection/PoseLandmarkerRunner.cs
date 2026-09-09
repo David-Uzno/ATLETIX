@@ -1,3 +1,5 @@
+// MODIFICADO RESPECTO AL CÓDIGO ORIGINAL 
+
 // Copyright (c) 2023 homuler
 //
 // Use of this source code is governed by an MIT-style
@@ -5,6 +7,8 @@
 // https://opensource.org/licenses/MIT.
 
 using System.Collections;
+using Stopwatch = System.Diagnostics.Stopwatch;
+using Mediapipe.Tasks.Components.Containers;
 using Mediapipe.Tasks.Vision.PoseLandmarker;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -16,12 +20,34 @@ namespace Mediapipe.Unity.Sample.PoseLandmarkDetection
     [SerializeField] private PoseLandmarkerResultAnnotationController _poseLandmarkerResultAnnotationController;
 
     private Experimental.TextureFramePool _textureFramePool;
+    private readonly object _latestPoseLock = new();
+    private NormalizedLandmarks _latestPrimaryPoseLandmarks;
 
     public readonly PoseLandmarkDetectionConfig config = new PoseLandmarkDetectionConfig();
+
+    public long LastPoseUpdateTimestamp { get; private set; }
+
+    public bool TryGetPrimaryPoseLandmarks(out NormalizedLandmarks poseLandmarks)
+    {
+      lock (_latestPoseLock)
+      {
+        if (_latestPrimaryPoseLandmarks.landmarks == null || _latestPrimaryPoseLandmarks.landmarks.Count == 0)
+        {
+          poseLandmarks = default;
+          return false;
+        }
+
+        var copy = default(NormalizedLandmarks);
+        _latestPrimaryPoseLandmarks.CloneTo(ref copy);
+        poseLandmarks = copy;
+        return true;
+      }
+    }
 
     public override void Stop()
     {
       base.Stop();
+      ResetLatestPose();
       _textureFramePool?.Dispose();
       _textureFramePool = null;
     }
@@ -133,10 +159,12 @@ namespace Mediapipe.Unity.Sample.PoseLandmarkDetection
           case Tasks.Vision.Core.RunningMode.IMAGE:
             if (taskApi.TryDetect(image, imageProcessingOptions, ref result))
             {
+              UpdateLatestPose(result);
               _poseLandmarkerResultAnnotationController.DrawNow(result);
             }
             else
             {
+              ResetLatestPose();
               _poseLandmarkerResultAnnotationController.DrawNow(default);
             }
             DisposeAllMasks(result);
@@ -144,10 +172,12 @@ namespace Mediapipe.Unity.Sample.PoseLandmarkDetection
           case Tasks.Vision.Core.RunningMode.VIDEO:
             if (taskApi.TryDetectForVideo(image, GetCurrentTimestampMillisec(), imageProcessingOptions, ref result))
             {
+              UpdateLatestPose(result);
               _poseLandmarkerResultAnnotationController.DrawNow(result);
             }
             else
             {
+              ResetLatestPose();
               _poseLandmarkerResultAnnotationController.DrawNow(default);
             }
             DisposeAllMasks(result);
@@ -161,8 +191,40 @@ namespace Mediapipe.Unity.Sample.PoseLandmarkDetection
 
     private void OnPoseLandmarkDetectionOutput(PoseLandmarkerResult result, Image image, long timestamp)
     {
+      UpdateLatestPose(result);
       _poseLandmarkerResultAnnotationController.DrawLater(result);
       DisposeAllMasks(result);
+    }
+
+    private void UpdateLatestPose(PoseLandmarkerResult result)
+    {
+      if (result.poseLandmarks == null || result.poseLandmarks.Count == 0)
+      {
+        ResetLatestPose();
+        return;
+      }
+
+      var primaryPose = result.poseLandmarks[0];
+      if (primaryPose.landmarks == null || primaryPose.landmarks.Count == 0)
+      {
+        ResetLatestPose();
+        return;
+      }
+
+      lock (_latestPoseLock)
+      {
+        primaryPose.CloneTo(ref _latestPrimaryPoseLandmarks);
+        LastPoseUpdateTimestamp = Stopwatch.GetTimestamp();
+      }
+    }
+
+    private void ResetLatestPose()
+    {
+      lock (_latestPoseLock)
+      {
+        _latestPrimaryPoseLandmarks = default;
+        LastPoseUpdateTimestamp = 0L;
+      }
     }
 
     private void DisposeAllMasks(PoseLandmarkerResult result)
