@@ -1,3 +1,5 @@
+// MODIFICADO RESPECTO AL CÓDIGO ORIGINAL
+
 // Copyright (c) 2021 homuler
 //
 // Use of this source code is governed by an MIT-style
@@ -31,12 +33,21 @@ namespace Mediapipe.Unity
       {
         width = resolution.width;
         height = resolution.height;
-        frameRate = resolution.refreshRate;
+        frameRate = resolution.refreshRateRatio.value;
       }
 
       public Resolution ToResolution()
       {
-        return new Resolution() { width = width, height = height, refreshRate = (int)frameRate };
+        return new Resolution()
+        {
+          width = width,
+          height = height,
+          refreshRateRatio = new RefreshRate()
+          {
+            numerator = (uint)Math.Round(frameRate * 1000d),
+            denominator = 1000u
+          }
+        };
       }
 
       public override string ToString()
