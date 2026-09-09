@@ -2701,9 +2701,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   _enemyPrefab: {fileID: 8265609002487802450, guid: d2c0490285d9b994ba01740847ff9765, type: 3}
-  _firstSpawnDelayMin: 1
-  _firstSpawnDelayMax: 3
-  _spawnCooldown: 1.5
+  _firstSpawnDelayMin: 0
+  _firstSpawnDelayMax: 1
+  _spawnCooldown: 2
   _baseGapDistance: 0.95
   _gapReactionWindow: 0.38
   _maxGapMultiplier: 1.5
@@ -3910,9 +3910,9 @@ Canvas:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 381049744}
-  - {fileID: 525596843}
   - {fileID: 1297529162}
+  - {fileID: 525596843}
+  - {fileID: 381049744}
   - {fileID: 1701212856}
   - {fileID: 1240908017}
   - {fileID: 1815980359}

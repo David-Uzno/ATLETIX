@@ -25,29 +25,45 @@ public class EnemySpawner : MonoBehaviour
     }
 
     [Header("Enemy")]
+    [Tooltip("Prefab del enemigo que se generará.")]
     [SerializeField] private GameObject _enemyPrefab;
 
     [Header("Generation")]
     [FormerlySerializedAs("_spawnTimeMin")]
-    [SerializeField] private float _firstSpawnDelayMin = 1f;
+    [Tooltip("Tiempo mínimo antes de la primera aparición.")]
+    [SerializeField] private float _firstSpawnDelayMin = 0f;
     [FormerlySerializedAs("_spawnTimeMax")]
-    [SerializeField] private float _firstSpawnDelayMax = 3f;
+    [Tooltip("Tiempo máximo antes de la primera aparición.")]
+    [SerializeField] private float _firstSpawnDelayMax = 1f;
     [FormerlySerializedAs("_nextSpawnDelay")]
-    [SerializeField] private float _spawnCooldown = 0.5f;
+    [Tooltip("Tiempo de espera entre cada patrón generado.")]
+    [SerializeField] private float _spawnCooldown = 1.5f;
+    [Tooltip("Distancia base mínima entre patrones.")]
     [SerializeField] private float _baseGapDistance = 0.95f;
+    [Tooltip("Ventana de reacción usada para calcular el hueco mínimo.")]
     [SerializeField] private float _gapReactionWindow = 0.38f;
+    [Tooltip("Multiplicador máximo permitido para el hueco entre patrones.")]
     [SerializeField] private float _maxGapMultiplier = 1.5f;
+
+    [Header("Pattern")]
+    [Tooltip("Rango de separación entre miembros del mismo grupo.")]
     [SerializeField] private Vector2 _groupSpacingRange = new(0.65f, 1.05f);
+    [Tooltip("Rango del multiplicador de hueco durante ráfagas de presión.")]
     [SerializeField] private Vector2 _burstGapMultiplierRange = new(0.85f, 1.02f);
+    [Tooltip("Rango del multiplicador de hueco durante recuperación.")]
     [SerializeField] private Vector2 _recoveryGapMultiplierRange = new(1.08f, 1.35f);
+    [Tooltip("Probabilidad de generar un patrón con ráfaga.")]
     [SerializeField] private float _burstChance = 0.22f;
 
     [Header("Difficult")]
+    [Tooltip("Activa la progresión de velocidad conforme avanza la partida.")]
     [SerializeField] private bool _useSpeedProgression = true;
     [ShowIf(nameof(_useSpeedProgression)), AllowNesting]
+    [Tooltip("Configuración de la progresión de velocidad del enemigo.")]
     [SerializeField] private EnemySpeedProgression _speedProgression;
 
     [Header("Object Pool")]
+    [Tooltip("Cantidad inicial de enemigos precargados en el pool.")]
     [SerializeField] private int _initialPoolSize = 5;
 
     private ObjectPool _objectPool;

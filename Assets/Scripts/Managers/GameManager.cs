@@ -38,6 +38,7 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
+        global::GameOver.RestartGame += RestartGame;
     }
 
     private void Start()
@@ -48,6 +49,8 @@ public class GameManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        global::GameOver.RestartGame -= RestartGame;
+
         if (Instance == this)
         {
             Instance = null;
@@ -86,7 +89,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public async void GameOver()
+    public async void TriggerGameOver()
     {
         if (_isGameOver)
         {
@@ -112,6 +115,7 @@ public class GameManager : MonoBehaviour
             _enemySpawner = FindFirstObjectByType<EnemySpawner>();
         }
 
+        FindFirstObjectByType<PlayerLife>()?.ResetLife();
         _objectPool?.ResetForRestart();
         _enemySpawner?.ResetForRestart();
 

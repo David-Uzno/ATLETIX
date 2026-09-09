@@ -44,9 +44,19 @@ public sealed class MediaPipePoseDetector : MonoBehaviour
         }
     }
 
-    public event Action SpikeDetected;
+    public static event Action SpikeDetected;
 
     public long LastPoseUpdateTimestamp => _poseLandmarkerRunner != null ? _poseLandmarkerRunner.LastPoseUpdateTimestamp : 0L;
+
+    private void OnEnable()
+    {
+        global::GameOver.RestartGame += ResetFilter;
+    }
+
+    private void OnDisable()
+    {
+        global::GameOver.RestartGame -= ResetFilter;
+    }
 
     private void Awake()
     {

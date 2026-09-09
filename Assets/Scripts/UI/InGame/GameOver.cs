@@ -1,12 +1,11 @@
+using System;
 using UnityEngine;
 
 public class GameOver : MonoBehaviour
 {
-	[SerializeField] private float _activationDelayRestart = 0.5f;
+    public static event Action RestartGame;
 
-    [Header("References")]
-    [SerializeField] private GameManager _gameManager;
-	[SerializeField] private MediaPipePoseDetector _poseDetector;
+	[SerializeField] private float _activationDelayRestart = 0.5f;
 	private float _enabledTime;
 	private bool _isRestarting;
 
@@ -14,26 +13,17 @@ public class GameOver : MonoBehaviour
 	{
 		_isRestarting = false;
 		_enabledTime = Time.unscaledTime;
-		ResolvePoseDetector();
-
-		if (_poseDetector != null)
-		{
-			_poseDetector.SpikeDetected += RestartGame;
-		}
+		MediaPipePoseDetector.SpikeDetected += HandleSpikeDetected;
 	}
 
 	private void OnDisable()
 	{
 		_isRestarting = false;
 		_enabledTime = 0f;
-
-		if (_poseDetector != null)
-		{
-			_poseDetector.SpikeDetected -= RestartGame;
-		}
+		MediaPipePoseDetector.SpikeDetected -= HandleSpikeDetected;
 	}
 
-	private void RestartGame()
+	private void HandleSpikeDetected()
 	{
 		if (_isRestarting)
 		{
@@ -45,52 +35,7 @@ public class GameOver : MonoBehaviour
 			return;
 		}
 
-        ResolveGameManager();
-
-		if (_gameManager == null)
-		{
-			return;
-		}
-
 		_isRestarting = true;
-		_gameManager.RestartGame();
+		RestartGame?.Invoke();
 	}
-
-	private void ResolvePoseDetector()
-	{
-		if (_poseDetector != null)
-		{
-			return;
-		}
-
-		_poseDetector = GetComponentInParent<MediaPipePoseDetector>();
-		if (_poseDetector == null)
-		{
-			_poseDetector = FindFirstObjectByType<MediaPipePoseDetector>();
-			if (_poseDetector == null)
-			{
-				Debug.LogWarning("GameOver: Componente de MediaPipePoseDetector no encontrado en la escena.");
-				return;
-			}
-		}
-	}
-
-    private void ResolveGameManager()
-    {
-        if (_gameManager != null)
-		{
-			return;
-		}
-
-		_gameManager = GetComponentInParent<GameManager>();
-		if (_gameManager == null)
-		{
-			_gameManager = FindFirstObjectByType<GameManager>();
-			if (_gameManager == null)
-			{
-				Debug.LogWarning("GameOver: Componente de GameManager no encontrado en la escena.");
-				return;
-			}
-		}
-    }
 }

@@ -14,20 +14,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnEnable()
     {
-        ResolvePoseDetector();
-
-        if (_poseDetector != null)
-        {
-            _poseDetector.SpikeDetected += Jump;
-        }
+        MediaPipePoseDetector.SpikeDetected += Jump;
     }
 
     private void OnDisable()
     {
-        if (_poseDetector != null)
-        {
-            _poseDetector.SpikeDetected -= Jump;
-        }
+        MediaPipePoseDetector.SpikeDetected -= Jump;
     }
 
     private void Jump()
