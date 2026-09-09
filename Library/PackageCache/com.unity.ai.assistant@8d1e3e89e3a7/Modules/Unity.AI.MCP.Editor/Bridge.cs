@@ -1757,7 +1757,7 @@ namespace Unity.AI.MCP.Editor
                 // All commands above (set_client_info, get_available_tools,
                 // mcp/request_tool_approval, ping) are exempt.
                 // Tool calls are allowed in all states EXCEPT Denied (user explicitly revoked).
-                /*var approvalState = GetApprovalState(client);
+                var approvalState = GetApprovalState(client);
                 if (approvalState == ConnectionApprovalState.Denied)
                 {
                     return JsonConvert.SerializeObject(new
@@ -1766,7 +1766,7 @@ namespace Unity.AI.MCP.Editor
                         error = "Connection revoked. Go to Unity Editor > Project Settings > AI > Unity MCP to change approval.",
                         isError = true
                     });
-                }*/
+                }
 
                 // Use JObject for parameters as the handlers expect this
                 JObject paramsObject = command.@params ?? new JObject();

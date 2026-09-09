@@ -96,3 +96,6 @@ crashlytics-build.properties
 # OPS Obfuscator: ignore generated logs
 Assets/GUPS/Obfuscator/Log/*.txt
 Assets/GUPS/Obfuscator/Log/*.log
+
+# MediaPipeUnity: allow necessary DLLs, PDB and XML
+!Packages/com.github.homuler.mediapipe/Runtime/Plugins/*/*dll
