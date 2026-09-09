@@ -42,7 +42,10 @@ namespace Mediapipe.Unity
 
     private void OnDisable()
     {
-      ApplyRadius(0.0f);
+      if (_overlayPoint != null)
+      {
+        _overlayPoint.sizeDelta = Vector2.zero;
+      }
       UpdateOverlayVisualState(false);
     }
 
@@ -166,6 +169,11 @@ namespace Mediapipe.Unity
 
     private void ApplyRadius(float radius)
     {
+      if (!gameObject.activeSelf)
+      {
+        return;
+      }
+
       RectTransform layer;
       if (TryGetOverlayAnnotationLayer(out layer) && !IsManagedByPointListOverlay())
       {
@@ -180,8 +188,18 @@ namespace Mediapipe.Unity
 
     private void EnsureOverlayPoint(RectTransform layer)
     {
+      if (!gameObject.activeSelf)
+      {
+        return;
+      }
+
       if (_overlayPoint != null)
       {
+        if (_overlayPoint.parent != transform)
+        {
+          _overlayPoint.SetParent(transform, false);
+          _overlayPoint.SetAsLastSibling();
+        }
         return;
       }
 
@@ -190,6 +208,7 @@ namespace Mediapipe.Unity
           layer = layer.gameObject.layer
       };
       overlayObject.transform.SetParent(transform, false);
+      overlayObject.transform.SetAsLastSibling();
 
       _overlayPoint = overlayObject.AddComponent<RectTransform>();
       _overlayPoint.anchorMin = new Vector2(0.5f, 0.5f);
@@ -201,6 +220,7 @@ namespace Mediapipe.Unity
       _overlayImage.raycastTarget = false;
       _overlayImage.sprite = GetOverlaySprite();
       _overlayImage.color = _color;
+      _overlayPoint.SetAsLastSibling();
     }
 
     private void UpdateOverlayVisualState()

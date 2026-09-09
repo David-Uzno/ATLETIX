@@ -38,7 +38,10 @@ namespace Mediapipe.Unity
 
     private void OnDisable()
     {
-      ApplyLineWidth(0.0f);
+      if (_overlayLine != null)
+      {
+        _overlayLine.sizeDelta = new Vector2(_overlayLine.sizeDelta.x, 0.0f);
+      }
       UpdateOverlayVisualState(false);
     }
 
@@ -118,6 +121,11 @@ namespace Mediapipe.Unity
 
     private void ApplyLineWidth(float lineWidth)
     {
+      if (!gameObject.activeSelf)
+      {
+        return;
+      }
+
       var visibleWidth = Mathf.Max(1.0f, lineWidth * 10.0f);
 
       if (TryGetOverlayAnnotationLayer(out var layer) && !IsManagedByConnectionListOverlay())
@@ -134,8 +142,18 @@ namespace Mediapipe.Unity
 
     private void EnsureOverlayLine(RectTransform layer)
     {
+      if (!gameObject.activeSelf)
+      {
+        return;
+      }
+
       if (_overlayLine != null)
       {
+        if (_overlayLine.parent != transform)
+        {
+          _overlayLine.SetParent(transform, false);
+          _overlayLine.SetAsFirstSibling();
+        }
         return;
       }
 
@@ -144,6 +162,7 @@ namespace Mediapipe.Unity
           layer = layer.gameObject.layer
       };
       overlayObject.transform.SetParent(transform, false);
+      overlayObject.transform.SetAsFirstSibling();
 
       _overlayLine = overlayObject.AddComponent<RectTransform>();
       _overlayLine.anchorMin = new Vector2(0.5f, 0.5f);
@@ -155,6 +174,7 @@ namespace Mediapipe.Unity
       _overlayImage.raycastTarget = false;
       _overlayImage.sprite = GetOverlaySprite();
       _overlayImage.color = _color;
+      _overlayLine.SetAsFirstSibling();
     }
 
     private void UpdateOverlayLine(Vector3 a, Vector3 b)
