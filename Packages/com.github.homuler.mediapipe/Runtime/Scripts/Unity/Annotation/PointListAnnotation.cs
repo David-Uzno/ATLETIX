@@ -1,3 +1,5 @@
+// MODIFICADO RESPECTO AL CÓDIGO ORIGINAL
+
 // Copyright (c) 2021 homuler
 //
 // Use of this source code is governed by an MIT-style
@@ -21,6 +23,32 @@ namespace Mediapipe.Unity
     [SerializeField] private Color _color = Color.green;
     [SerializeField] private float _radius = 15.0f;
 
+    public Color color => _color;
+    public float radius => _radius;
+
+    private RectTransform _overlayRectTransform;
+    private PointListOverlayGraphic _overlayGraphic;
+
+    private void OnEnable()
+    {
+      RefreshOverlay();
+    }
+
+    private void OnDisable()
+    {
+      UpdateOverlayVisualState(false);
+    }
+
+    private void OnDestroy()
+    {
+      if (_overlayRectTransform != null)
+      {
+        Destroy(_overlayRectTransform.gameObject);
+        _overlayRectTransform = null;
+        _overlayGraphic = null;
+      }
+    }
+
 #if UNITY_EDITOR
     private void OnValidate()
     {
@@ -36,12 +64,14 @@ namespace Mediapipe.Unity
     {
       _color = color;
       ApplyColor(_color);
+      RefreshOverlay();
     }
 
     public void SetRadius(float radius)
     {
       _radius = radius;
       ApplyRadius(_radius);
+      RefreshOverlay();
     }
 
     public void Draw(IReadOnlyList<Vector3> targets)
@@ -52,6 +82,7 @@ namespace Mediapipe.Unity
         {
           if (annotation != null) { annotation.Draw(target); }
         });
+        RefreshOverlay();
       }
     }
 
@@ -63,6 +94,7 @@ namespace Mediapipe.Unity
         {
           if (annotation != null) { annotation.Draw(target, scale, visualizeZ); }
         });
+        RefreshOverlay();
       }
     }
 
@@ -79,6 +111,7 @@ namespace Mediapipe.Unity
         {
           if (annotation != null) { annotation.Draw(target, visualizeZ); }
         });
+        RefreshOverlay();
       }
     }
 
@@ -95,6 +128,7 @@ namespace Mediapipe.Unity
         {
           if (annotation != null) { annotation.Draw(in target, visualizeZ); }
         });
+        RefreshOverlay();
       }
     }
 
@@ -108,6 +142,7 @@ namespace Mediapipe.Unity
         {
           if (annotation != null) { annotation.Draw(target, threshold); }
         });
+        RefreshOverlay();
       }
     }
 
@@ -119,12 +154,28 @@ namespace Mediapipe.Unity
         {
           if (annotation != null) { annotation.Draw(target, threshold); }
         });
+        RefreshOverlay();
       }
+    }
+
+    public void RefreshOverlay()
+    {
+      RectTransform layer;
+      if (!TryGetOverlayAnnotationLayer(out layer))
+      {
+        UpdateOverlayVisualState(false);
+        return;
+      }
+
+      EnsureOverlayGraphic(layer);
+      _overlayRectTransform.SetAsLastSibling();
+      UpdateOverlayVisualState(true);
+      _overlayGraphic.Refresh();
     }
 
     protected override PointAnnotation InstantiateChild(bool isActive = true)
     {
-      var annotation = base.InstantiateChild(isActive);
+      PointAnnotation annotation = base.InstantiateChild(isActive);
       annotation.SetColor(_color);
       annotation.SetRadius(_radius);
       return annotation;
@@ -143,6 +194,43 @@ namespace Mediapipe.Unity
       foreach (var point in children)
       {
         if (point != null) { point.SetRadius(radius); }
+      }
+    }
+
+    private void EnsureOverlayGraphic(RectTransform layer)
+    {
+      if (_overlayGraphic == null)
+      {
+        GameObject overlayObject = new GameObject("Overlay Points", typeof(RectTransform), typeof(CanvasRenderer), typeof(PointListOverlayGraphic))
+        {
+            layer = layer.gameObject.layer
+        };
+
+        _overlayRectTransform = overlayObject.GetComponent<RectTransform>();
+
+        _overlayGraphic = overlayObject.GetComponent<PointListOverlayGraphic>();
+        _overlayGraphic.raycastTarget = false;
+      }
+
+      if (_overlayRectTransform.parent != layer)
+      {
+        _overlayRectTransform.SetParent(layer, false);
+      }
+
+      _overlayRectTransform.anchorMin = Vector2.zero;
+      _overlayRectTransform.anchorMax = Vector2.one;
+      _overlayRectTransform.offsetMin = Vector2.zero;
+      _overlayRectTransform.offsetMax = Vector2.zero;
+      _overlayRectTransform.pivot = new Vector2(0.5f, 0.5f);
+
+      _overlayGraphic.Bind(this);
+    }
+
+    private void UpdateOverlayVisualState(bool isOverlay)
+    {
+      if (_overlayRectTransform != null)
+      {
+        _overlayRectTransform.gameObject.SetActive(isOverlay && isActiveInHierarchy);
       }
     }
   }

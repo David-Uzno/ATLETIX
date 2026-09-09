@@ -1,3 +1,5 @@
+// MODIFICADO RESPECTO AL CÓDIGO ORIGINAL
+
 // Copyright (c) 2021 homuler
 //
 // Use of this source code is governed by an MIT-style
@@ -5,6 +7,7 @@
 // https://opensource.org/licenses/MIT.
 
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Mediapipe.Unity
 {
@@ -25,8 +28,9 @@ namespace Mediapipe.Unity
       {
         if (_root == null)
         {
-          var parentObj = transform.parent == null ? null : transform.parent.gameObject;
-          _root = (parentObj != null && parentObj.TryGetComponent<IHierachicalAnnotation>(out var parent)) ? parent.root : this;
+          GameObject parentObj = transform.parent == null ? null : transform.parent.gameObject;
+          IHierachicalAnnotation parent;
+          _root = (parentObj != null && parentObj.TryGetComponent<IHierachicalAnnotation>(out parent)) ? parent.root : this;
         }
         return _root;
       }
@@ -35,12 +39,50 @@ namespace Mediapipe.Unity
 
     public RectTransform GetAnnotationLayer()
     {
-      return root.transform.parent.gameObject.GetComponent<RectTransform>();
+      Transform current = root != null ? root.transform : transform;
+      while (current != null)
+      {
+        RawImage rawImage;
+        if (current.TryGetComponent<RawImage>(out rawImage))
+        {
+          return rawImage.rectTransform;
+        }
+
+        RectTransform rectTransform;
+        if (current.TryGetComponent<RectTransform>(out rectTransform) && current.parent != null)
+        {
+          return rectTransform;
+        }
+
+        current = current.parent;
+      }
+
+      Canvas canvas = GetComponentInParent<Canvas>();
+      return canvas != null ? canvas.GetComponent<RectTransform>() : null;
     }
 
     public UnityEngine.Rect GetScreenRect()
     {
-      return GetAnnotationLayer().rect;
+      RectTransform layer = GetAnnotationLayer();
+      if (layer == null)
+      {
+        return new UnityEngine.Rect(0, 0, Screen.width, Screen.height);
+      }
+      return layer.rect;
+    }
+
+    protected bool TryGetOverlayAnnotationLayer(out RectTransform layer)
+    {
+      layer = null;
+
+      Canvas canvas = GetComponentInParent<Canvas>();
+      if (canvas == null || canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+      {
+        return false;
+      }
+
+      layer = GetAnnotationLayer();
+      return layer != null;
     }
 
     public bool isActive => gameObject.activeSelf;
@@ -79,7 +121,7 @@ namespace Mediapipe.Unity
 
     protected TAnnotation InstantiateChild<TAnnotation>(GameObject prefab) where TAnnotation : HierarchicalAnnotation
     {
-      var annotation = Instantiate(prefab, transform).GetComponent<TAnnotation>();
+      TAnnotation annotation = Instantiate(prefab, transform).GetComponent<TAnnotation>();
       annotation.isMirrored = isMirrored;
       annotation.rotationAngle = rotationAngle;
       return annotation;
@@ -87,7 +129,7 @@ namespace Mediapipe.Unity
 
     protected TAnnotation InstantiateChild<TAnnotation>(string name = "Game Object") where TAnnotation : HierarchicalAnnotation
     {
-      var gameObject = new GameObject(name);
+      GameObject gameObject = new GameObject(name);
       gameObject.transform.SetParent(transform);
 
       return gameObject.AddComponent<TAnnotation>();

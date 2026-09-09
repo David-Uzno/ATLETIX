@@ -1,3 +1,5 @@
+// MODIFICADO RESPECTO AL CÓDIGO ORIGINAL
+
 // Copyright (c) 2021 homuler
 //
 // Use of this source code is governed by an MIT-style
@@ -5,6 +7,7 @@
 // https://opensource.org/licenses/MIT.
 
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Mediapipe.Unity
 {
@@ -54,25 +57,60 @@ namespace Mediapipe.Unity
 
     protected virtual void Start()
     {
-      if (!TryGetComponent<RectTransform>(out var _))
+      RectTransform rectTransform = GetComponent<RectTransform>();
+      if (rectTransform == null)
       {
         Logger.LogVerbose(GetType().Name, $"Adding RectTransform to {gameObject.name}");
-        var rectTransform = gameObject.AddComponent<RectTransform>();
-        // stretch width and height by default
+        rectTransform = gameObject.AddComponent<RectTransform>();
+      }
+
+      if (!SyncWithParentRawImage(rectTransform))
+      {
         rectTransform.pivot = new Vector2(0.5f, 0.5f);
         rectTransform.anchorMin = Vector2.zero;
         rectTransform.anchorMax = Vector2.one;
         rectTransform.anchoredPosition3D = Vector3.zero;
         rectTransform.sizeDelta = Vector2.zero;
+        rectTransform.offsetMin = Vector2.zero;
+        rectTransform.offsetMax = Vector2.zero;
       }
     }
 
     protected virtual void LateUpdate()
     {
+      SyncWithParentRawImage(GetComponent<RectTransform>());
+
       if (isStale)
       {
         SyncNow();
       }
+    }
+
+    private bool SyncWithParentRawImage(RectTransform rectTransform)
+    {
+      if (rectTransform == null)
+      {
+        return false;
+      }
+
+      RawImage rawImage = GetComponentInParent<RawImage>();
+      if (rawImage == null)
+      {
+        return false;
+      }
+
+      RectTransform screenRect = rawImage.rectTransform;
+      rectTransform.anchorMin = screenRect.anchorMin;
+      rectTransform.anchorMax = screenRect.anchorMax;
+      rectTransform.pivot = screenRect.pivot;
+      rectTransform.sizeDelta = screenRect.sizeDelta;
+      rectTransform.anchoredPosition = screenRect.anchoredPosition;
+      rectTransform.anchoredPosition3D = screenRect.anchoredPosition3D;
+      rectTransform.offsetMin = screenRect.offsetMin;
+      rectTransform.offsetMax = screenRect.offsetMax;
+      rectTransform.localRotation = screenRect.localRotation;
+      rectTransform.localScale = screenRect.localScale;
+      return true;
     }
 
     protected virtual void OnDestroy()

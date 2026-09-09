@@ -1,3 +1,5 @@
+// MODIFICADO RESPECTO AL CÓDIGO ORIGINAL
+
 // Copyright (c) 2021 homuler
 //
 // Use of this source code is governed by an MIT-style
@@ -237,6 +239,8 @@ namespace Mediapipe.Unity
         {
           _landmarkListAnnotation[index].SetColor(color);
         }
+
+        _landmarkListAnnotation.RefreshOverlay();
       }
     }
 
@@ -249,6 +253,8 @@ namespace Mediapipe.Unity
         {
           _landmarkListAnnotation[index].SetColor(color);
         }
+
+        _landmarkListAnnotation.RefreshOverlay();
       }
     }
 
