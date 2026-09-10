@@ -315,7 +315,7 @@ public class EnemySpawner : MonoBehaviour
         return Mathf.Max(0f, currentSpeed * Mathf.Max(0f, _gapReactionWindow) + Mathf.Max(0f, _baseGapDistance));
     }
 
-    private float GetCurrentMoveSpeed()
+    public float GetCurrentMoveSpeed()
     {
         if (_useSpeedProgression && _speedProgression != null)
         {

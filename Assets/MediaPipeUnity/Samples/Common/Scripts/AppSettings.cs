@@ -36,24 +36,24 @@ namespace Mediapipe.Unity.Sample
 
     [SerializeField] private int _preferredDefaultWebCamWidth = 1280;
     [SerializeField] private ImageSource.ResolutionStruct[] _defaultAvailableWebCamResolutions = new ImageSource.ResolutionStruct[] {
-      new ImageSource.ResolutionStruct(176, 144, 30),
-      new ImageSource.ResolutionStruct(320, 240, 30),
-      new ImageSource.ResolutionStruct(424, 240, 30),
-      new ImageSource.ResolutionStruct(640, 360, 30),
-      new ImageSource.ResolutionStruct(640, 480, 30),
-      new ImageSource.ResolutionStruct(848, 480, 30),
-      new ImageSource.ResolutionStruct(960, 540, 30),
-      new ImageSource.ResolutionStruct(1280, 720, 30),
-      new ImageSource.ResolutionStruct(1600, 896, 30),
-      new ImageSource.ResolutionStruct(1920, 1080, 30),
+      new(176, 144, 30),
+      new(320, 240, 30),
+      new(424, 240, 30),
+      new(640, 360, 30),
+      new(640, 480, 30),
+      new(848, 480, 30),
+      new(960, 540, 30),
+      new(1280, 720, 30),
+      new(1600, 896, 30),
+      new(1920, 1080, 30),
     };
 
     [Header("Static Image Source")]
     [SerializeField] private Texture[] _availableStaticImageSources;
     [SerializeField] private ImageSource.ResolutionStruct[] _defaultAvailableStaticImageResolutions = new ImageSource.ResolutionStruct[] {
-      new ImageSource.ResolutionStruct(512, 512, 0),
-      new ImageSource.ResolutionStruct(640, 480, 0),
-      new ImageSource.ResolutionStruct(1280, 720, 0),
+      new(512, 512, 0),
+      new(640, 480, 0),
+      new(1280, 720, 0),
     };
 
     [Header("Video Source")]
@@ -76,16 +76,16 @@ namespace Mediapipe.Unity.Sample
       Glog.V = _glogV;
     }
 
-    public WebCamSource BuildWebCamSource() => new WebCamSource(
+    public WebCamSource BuildWebCamSource() => new(
       _preferredDefaultWebCamWidth,
       _defaultAvailableWebCamResolutions
     );
 
-    public StaticImageSource BuildStaticImageSource() => new StaticImageSource(
+    public StaticImageSource BuildStaticImageSource() => new(
       _availableStaticImageSources,
       _defaultAvailableStaticImageResolutions
     );
 
-    public VideoSource BuildVideoSource() => new VideoSource(_availableVideoSources);
+    public VideoSource BuildVideoSource() => new(_availableVideoSources);
   }
 }

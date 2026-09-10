@@ -23,7 +23,7 @@ namespace Mediapipe.Unity.Sample.PoseLandmarkDetection
     private readonly object _latestPoseLock = new();
     private NormalizedLandmarks _latestPrimaryPoseLandmarks;
 
-    public readonly PoseLandmarkDetectionConfig config = new PoseLandmarkDetectionConfig();
+    public readonly PoseLandmarkDetectionConfig config = new();
 
     public long LastPoseUpdateTimestamp { get; private set; }
 

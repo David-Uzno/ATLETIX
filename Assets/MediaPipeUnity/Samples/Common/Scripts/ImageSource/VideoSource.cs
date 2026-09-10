@@ -49,7 +49,7 @@ namespace Mediapipe.Unity
 
     public override string[] sourceCandidateNames => _availableSources?.Select(source => source.name).ToArray();
 
-    public override ResolutionStruct[] availableResolutions => video == null ? null : new ResolutionStruct[] { new ResolutionStruct((int)video.width, (int)video.height, video.frameRate) };
+    public override ResolutionStruct[] availableResolutions => video == null ? null : new ResolutionStruct[] { new((int)video.width, (int)video.height, video.frameRate) };
 
     public override bool isPlaying => _videoPlayer != null && _videoPlayer.isPlaying;
     public override bool isPrepared => _videoPlayer != null && _videoPlayer.isPrepared;

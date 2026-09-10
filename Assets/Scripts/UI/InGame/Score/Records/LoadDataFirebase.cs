@@ -121,7 +121,7 @@ public class LoadDataFirebase : MonoBehaviour
 			return;
 		}
 
-		List<Firebase.Database.DataSnapshot> children = new List<Firebase.Database.DataSnapshot>();
+		List<Firebase.Database.DataSnapshot> children = new();
 		foreach (Firebase.Database.DataSnapshot child in snapshot.Children)
 		{
 			children.Add(child);

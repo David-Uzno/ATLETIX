@@ -17,9 +17,9 @@ namespace Mediapipe.Unity
 
     [SerializeField]
     private ResolutionStruct[] _defaultAvailableResolutions = new ResolutionStruct[] {
-      new ResolutionStruct(512, 512, 0),
-      new ResolutionStruct(640, 480, 0),
-      new ResolutionStruct(1280, 720, 0),
+      new(512, 512, 0),
+      new(640, 480, 0),
+      new(1280, 720, 0),
     };
 
     public StaticImageSource(Texture[] availableSources, ResolutionStruct[] defaultAvailableResolutions)

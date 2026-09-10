@@ -30,7 +30,7 @@ namespace Mediapipe.Unity
       _defaultAvailableResolutions = defaultAvailableResolutions;
     }
 
-    private static readonly object _PermissionLock = new object();
+    private static readonly object _PermissionLock = new();
     private static bool _IsPermitted = false;
 
     private WebCamTexture _webCamTexture;

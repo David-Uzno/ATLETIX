@@ -10,7 +10,7 @@ using System.Text.RegularExpressions;
 public class UnicodeInlineText : Text
 {
   private bool _disableDirty = false;
-  private readonly Regex _regexp = new Regex(@"\\u(?<Value>[a-zA-Z0-9]+)");
+  private readonly Regex _regexp = new(@"\\u(?<Value>[a-zA-Z0-9]+)");
 
   protected override void OnPopulateMesh(VertexHelper vh)
   {
