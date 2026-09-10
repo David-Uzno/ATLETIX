@@ -1,7 +1,10 @@
+using System;
 using UnityEngine;
 
 public class PlayerLife : MonoBehaviour
 {
+    public static event Action<sbyte, bool> LifeLost;
+
     [Header("Life")]
     [SerializeField] private sbyte _life = 3;
     [SerializeField] private sbyte _maxLife = 3;
@@ -9,6 +12,12 @@ public class PlayerLife : MonoBehaviour
     [Header("Damage")]
     [SerializeField] private float _damageCooldown = 0.5f;
     private float _lastDamageTime;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        LifeLost = null;
+    }
 
     private void Start()
     {
@@ -46,7 +55,10 @@ public class PlayerLife : MonoBehaviour
         _lastDamageTime = Time.time;
         _life--;
 
-        if (_life <= 0)
+        bool isFatal = _life <= 0;
+        LifeLost?.Invoke(_life, isFatal);
+
+        if (isFatal)
         {
             GameManager.Instance?.TriggerGameOver();
         }
