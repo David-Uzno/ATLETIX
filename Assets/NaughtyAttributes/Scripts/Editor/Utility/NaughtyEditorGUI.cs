@@ -156,7 +156,7 @@ namespace NaughtyAttributes.Editor
                 bool methodIsCoroutine = methodInfo.ReturnType == typeof(IEnumerator);
                 if (methodIsCoroutine)
                 {
-                    buttonEnabled &= (Application.isPlaying ? true : false);
+                    buttonEnabled &= Application.isPlaying ? true : false;
                 }
 
                 EditorGUI.BeginDisabledGroup(!buttonEnabled);
