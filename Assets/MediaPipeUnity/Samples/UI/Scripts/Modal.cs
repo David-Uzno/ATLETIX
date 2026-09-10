@@ -1,3 +1,5 @@
+// MODIFICADO RESPECTO AL CÓDIGO ORIGINAL
+
 // Copyright (c) 2021 homuler
 //
 // Use of this source code is governed by an MIT-style
@@ -24,6 +26,7 @@ namespace Mediapipe.Unity.Sample.UI
     public void OpenAndPause(GameObject contents)
     {
       Open(contents);
+      Time.timeScale = 0f;
       if (_baseRunner != null)
       {
         _baseRunner.Pause();
@@ -43,6 +46,7 @@ namespace Mediapipe.Unity.Sample.UI
     public void CloseAndResume(bool forceRestart = false)
     {
       Close();
+      Time.timeScale = 1f;
 
       if (_baseRunner == null)
       {
