@@ -1,3 +1,5 @@
+// --- MODIFICADO RESPECTO AL CÓDIGO ORIGINAL ---
+
 // Copyright (c) 2021 homuler
 //
 // Use of this source code is governed by an MIT-style
@@ -6,16 +8,13 @@
 
 using System.Collections;
 using System.IO;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
 namespace Mediapipe.Unity.Sample.UI
 {
-#pragma warning disable IDE0065
-  using Color = UnityEngine.Color;
-#pragma warning restore IDE0065
-
   public class SolutionMenu : ModalContents
   {
     [SerializeField] private GameObject _solutionRowPrefab;
@@ -27,6 +26,11 @@ namespace Mediapipe.Unity.Sample.UI
     private void Start()
     {
       _solutionGrid = transform.Find(_GridPath);
+      if (_solutionGrid == null)
+      {
+        Debug.LogWarning("No se encontró la cuadrícula del menú de soluciones en la ruta: " + _GridPath);
+        return;
+      }
 
       var solutionCount = SceneManager.sceneCountInBuildSettings;
       Transform currentRow = null;
@@ -35,13 +39,17 @@ namespace Mediapipe.Unity.Sample.UI
       {
         if (i % 2 == 0)
         {
-          // 2 buttons in a row
           currentRow = InitializeRow();
         }
+
         var button = GetButtonInRow(currentRow, i % 2);
+        if (button == null)
+        {
+          continue;
+        }
 
         var buildIndex = i;
-        button.transform.GetComponentInChildren<Text>().text = GetSceneNameByBuildIndex(buildIndex);
+        SetButtonText(button, GetSceneNameByBuildIndex(buildIndex));
         button.onClick.AddListener(() => { var _ = StartCoroutine(LoadSceneAsync(buildIndex)); });
       }
 
@@ -68,11 +76,28 @@ namespace Mediapipe.Unity.Sample.UI
       return (child == null || child.gameObject == null) ? null : child.gameObject.GetComponent<Button>();
     }
 
+    private static void SetButtonText(Button button, string text)
+    {
+      if (button == null)
+      {
+        return;
+      }
+
+      var textComponent = button.GetComponentInChildren<TextMeshProUGUI>();
+      if (textComponent != null)
+      {
+        textComponent.text = text;
+      }
+    }
+
     private void HideButton(Button button)
     {
-      var image = button.gameObject.GetComponent<UnityEngine.UI.Image>();
-      image.color = new Color(0, 0, 0, 0);
-      button.transform.GetComponentInChildren<Text>().text = null;
+      if (button == null)
+      {
+        return;
+      }
+
+      button.gameObject.SetActive(false);
     }
 
     private string GetSceneNameByBuildIndex(int buildIndex)
