@@ -46,6 +46,8 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float _maxGapMultiplier = 1.5f;
 
     [Header("Pattern")]
+    [Tooltip("Cantidad máxima de enemigos por patrón.")]
+    [SerializeField] private int _maxGroupCount = 3;
     [Tooltip("Rango de separación entre miembros del mismo grupo.")]
     [SerializeField] private Vector2 _groupSpacingRange = new(0.65f, 1.05f);
     [Tooltip("Rango del multiplicador de hueco durante ráfagas de presión.")]
@@ -218,10 +220,16 @@ public class EnemySpawner : MonoBehaviour
 
     private int ChooseCactusCount(float currentSpeed, float difficulty)
     {
+        int maxGroupCount = Mathf.Max(1, _maxGroupCount);
         float singleWeight = Mathf.Lerp(0.58f, 0.46f, difficulty);
         float doubleWeight = Mathf.Lerp(0.28f, 0.34f, difficulty);
         float tripleWeight = Mathf.Lerp(0.14f, 0.20f, difficulty);
         float minimumGap = GetMinimumGap(currentSpeed);
+
+        if (maxGroupCount <= 1)
+        {
+            return 1;
+        }
 
         if (_previousPatternCount >= 2)
         {
@@ -249,10 +257,10 @@ public class EnemySpawner : MonoBehaviour
 
         if (roll < singleWeight + doubleWeight)
         {
-            return 2;
+            return Mathf.Min(2, maxGroupCount);
         }
 
-        return 3;
+        return Mathf.Min(3, maxGroupCount);
     }
 
     private float[] BuildMemberOffsets(int cactusCount, float difficulty)
@@ -419,6 +427,7 @@ public class EnemySpawner : MonoBehaviour
         _baseGapDistance = Mathf.Max(0.1f, _baseGapDistance);
         _gapReactionWindow = Mathf.Max(0f, _gapReactionWindow);
         _maxGapMultiplier = Mathf.Max(1f, _maxGapMultiplier);
+        _maxGroupCount = Mathf.Max(1, _maxGroupCount);
         _groupSpacingRange.x = Mathf.Max(0.1f, _groupSpacingRange.x);
         _groupSpacingRange.y = Mathf.Max(_groupSpacingRange.x, _groupSpacingRange.y);
         _burstGapMultiplierRange.x = Mathf.Max(0.5f, _burstGapMultiplierRange.x);
