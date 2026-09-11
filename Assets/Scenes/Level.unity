@@ -2557,7 +2557,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa19995c078e0de4882020a3cb947520, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  _jumpForce: 100
+  _jumpForce: 20
   _poseDetector: {fileID: 1064799469}
   _audioSource: {fileID: 1297529154}
   _rigidbody: {fileID: 1297529158}
