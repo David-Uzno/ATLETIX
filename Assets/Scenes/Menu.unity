@@ -265,8 +265,9 @@ MonoBehaviour:
     Mauricio Eduardo Podesta Sellares\n\n\u2014 IDENTIDAD \u2014\nLogo: David Broncano
     Uzno\n\n\u2014 RECURSOS EXTERNOS \u2014\nBotones: \"GUI - Basic Button Pack\"
     (LAYERLAB)\nFuente: \"Press Start 2P\" (CodeMan28)\nIconos: \"Font Awesome\"
-    (Fonticons, Inc.)\nMusica: \"Sport Lifestyle (311music)\n\n\u2014 TECNOLOGIAS
-    \u2014\nBody Tracking: MediaPipe Unity Plugin (Google AI Edge, homuler, Emscripten)\n\n\u2014
+    (Fonticons, Inc.)\nMusica del Menu: \"Sport Lifestyle\" (311music)\nMusica del
+    Nivel: \"Sport-Sport-Music\" (jonasblakewood)\n\n\u2014 TECNOLOGIAS \u2014\nBody
+    Tracking: MediaPipe Unity Plugin (Google AI Edge, homuler, Emscripten)\n\n\u2014
     HERRAMIENTAS \u2014\nMotor: Unity (Unity Technologies)\nModelado: Blender (Blender
     Foundation)\n\n2026"
   m_isRightToLeft: 0
