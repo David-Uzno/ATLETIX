@@ -66,7 +66,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: bb17597ee322f084c94e5afe73c4b51e, type: 3}
       propertyPath: m_Name
-      value: Valla
+      value: Hurdle
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: bb17597ee322f084c94e5afe73c4b51e, type: 3}
       propertyPath: m_TagString
@@ -110,8 +110,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.09170585, y: 0.005, z: 0.052263226}
-  m_Center: {x: -0.00043510858, y: 0.0025, z: 0.026131602}
+  m_Size: {x: 0.09170585, y: 0.0125, z: 0.052263226}
+  m_Center: {x: -0.00043510858, y: 0.005, z: 0.026131602}
 --- !u!54 &-8331527354216595282
 Rigidbody:
   m_ObjectHideFlags: 0
