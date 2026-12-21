@@ -100,7 +100,6 @@ Assets/GUPS/Obfuscator/Log/*.log
 # MediaPipeUnity: allow necessary DLLs, PDB and XML
 !Packages/com.github.homuler.mediapipe/Runtime/Plugins/*/*dll
 
-# --- CUSTOM EXCLUSIONS ---
 # Firebase
 !Assets/ExternalDependencyManager/Editor/
 !Assets/ExternalDependencyManager/Editor/**
@@ -108,3 +107,6 @@ Assets/GUPS/Obfuscator/Log/*.log
 !Assets/Firebase/Editor/**
 !Assets/Firebase/Plugins/
 !Assets/Firebase/Plugins/**
+
+# MediaPipeUnity: allow necessary DLLs, PDB and XML
+!Packages/com.github.homuler.mediapipe/Runtime/Plugins/**/*.dll
