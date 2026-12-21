@@ -1,0 +1,10 @@
+﻿<Solution>
+  <Project Path="NaughtyAttributes.Test.csproj" />
+  <Project Path="NaughtyAttributes.Core.csproj" />
+  <Project Path="Firebase.App.Internal.csproj" />
+  <Project Path="NaughtyAttributes.Editor.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="GUPS.Obfuscator.csproj" />
+  <Project Path="GUPS.Editor.csproj" />
+</Solution>
